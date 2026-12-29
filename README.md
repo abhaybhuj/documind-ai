@@ -85,7 +85,7 @@ documind-ai/
 
 ## Installation & Startup
 
-### 1. Configure Environment
+### 1. Configure Environment & `HF_TOKEN`
 
 ```powershell
 cd d:\documind-ai
@@ -94,24 +94,27 @@ Copy-Item .env.example .env
 
 By default, `PATRAM_MODE=demo` and `EMBEDDING_PROVIDER=local_hash_ngram` work out of the box with zero external API keys.
 
-To enable **BharatGen Patram 1.5** locally via `transformers` (`PATRAM_MODE=local_transformers`):
-1. Accept the model terms at `https://huggingface.co/bharatgenai/Patram1.5-7B` and create an `HF_TOKEN`.
-2. Install the pinned Patram 1.5 runtime dependencies:
-   ```powershell
-   cd d:\documind-ai\backend
-   .\.venv\Scripts\python.exe -m pip install -r requirements-patram.txt
+#### How to get and use `HF_TOKEN` for Patram 1.5 (`bharatgenai/Patram1.5-7B`)
+1. Sign in at https://huggingface.co and open https://huggingface.co/bharatgenai/Patram1.5-7B.
+2. Click **Agree and access repository** to accept the gated model conditions.
+3. Create a **Read** token at https://huggingface.co/settings/tokens (starts with `hf_...`).
+4. Paste it into your local `.env` (never commit `.env` to Git):
+   ```env
+   HF_TOKEN=hf_your_token_here
    ```
-3. Set `PATRAM_MODE=local_transformers` and `HF_TOKEN=hf_...` in `.env`.
 
-To enable **BharatGen Patram 1.5** via Hugging Face Inference API:
-1. Accept the model terms at `https://huggingface.co/bharatgenai/Patram1.5-7B`.
-2. Set `PATRAM_MODE=hf_api` and `HF_TOKEN=hf_...` in `.env`.
-
-To enable **BharatGen Patram 1.5** via local/cloud **vLLM**:
-```bash
-python -m vllm.entrypoints.openai.api_server --model bharatgenai/Patram1.5-7B --host 0.0.0.0 --port 30000
-```
-Then set `PATRAM_MODE=vllm` and `PATRAM_VLLM_BASE_URL=http://localhost:30000/v1` in `.env`.
+#### Choose how to run Patram 1.5:
+- **Cloud GPU (Colab or Kaggle — recommended if your PC has < 16 GB VRAM)**:
+  Upload `docs/Patram_1_5_Kaggle_Server.ipynb` (or `docs/Patram_1_5_Colab_Server.ipynb`), enter your `HF_TOKEN` in Secrets or at the prompt, and set `PATRAM_MODE=vllm` + your tunnel URL as `PATRAM_VLLM_BASE_URL` in `.env`.
+- **Local GPU (`PATRAM_MODE=local_transformers`, requires 20 GB+ VRAM)**:
+  1. Install the pinned Patram 1.5 runtime dependencies:
+     ```powershell
+     cd d:\documind-ai\backend
+     .\.venv\Scripts\python.exe -m pip install -r requirements-patram.txt
+     ```
+  2. Set `PATRAM_MODE=local_transformers` and `HF_TOKEN=hf_your_token_here` in `.env`.
+- **Hugging Face Inference API (`PATRAM_MODE=hf_api`)**:
+  Set `PATRAM_MODE=hf_api` and `HF_TOKEN=hf_your_token_here` in `.env`.
 
 ### 2. Backend Setup & Run
 
