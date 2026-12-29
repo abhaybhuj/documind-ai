@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/5f2780b3-9ffe-4545-8f76-7890c36fb9f1
+
 # DocuMind AI — Read, Then Retrieve
 
 **BharatGen Hackathon Track 2: Read, Then Retrieve**
