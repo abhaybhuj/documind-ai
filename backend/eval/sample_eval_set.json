@@ -1,0 +1,92 @@
+[
+  {
+    "id": "q1_patram_purpose",
+    "query": "What is BharatGen Patram 1.5 designed for?",
+    "language": "en",
+    "expected_doc": "BharatGen_Patram_1_5_Overview.pdf",
+    "expected_page": 1,
+    "expected_keywords": ["vision-language", "document understanding", "multilingual"],
+    "answerable": true
+  },
+  {
+    "id": "q2_patram_abstention",
+    "query": "How does Patram 1.5 handle missing or ambiguous evidence?",
+    "language": "en",
+    "expected_doc": "BharatGen_Patram_1_5_Overview.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["abstains", "hallucinating", "evidence"],
+    "answerable": true
+  },
+  {
+    "id": "q3_policy_security",
+    "query": "What is the maximum allowed PDF file size in DocuMind AI?",
+    "language": "en",
+    "expected_doc": "DocuMind_Enterprise_Policy.pdf",
+    "expected_page": 1,
+    "expected_keywords": ["25 MB", "%PDF-"],
+    "answerable": true
+  },
+  {
+    "id": "q4_hybrid_alpha",
+    "query": "What hybrid retrieval alpha value combines FAISS and BM25?",
+    "language": "en",
+    "expected_doc": "DocuMind_Enterprise_Policy.pdf",
+    "expected_page": 2,
+    "expected_keywords": ["0.65", "FAISS", "BM25"],
+    "answerable": true
+  },
+  {
+    "id": "q5_ml_leakage",
+    "query": "What is data leakage and how do you prevent it?",
+    "language": "en",
+    "expected_doc": "micro1_junior_machine_learning_engineer_complete_qa.pdf",
+    "expected_page": 3,
+    "expected_keywords": ["split data first", "training folds", "pipeline"],
+    "answerable": true
+  },
+  {
+    "id": "q6_ml_numpy_view",
+    "query": "What is the difference between a view and a copy in NumPy?",
+    "language": "en",
+    "expected_doc": "micro1_junior_machine_learning_engineer_complete_qa.pdf",
+    "expected_page": 6,
+    "expected_keywords": ["underlying data buffer", "separate data"],
+    "answerable": true
+  },
+  {
+    "id": "q7_ml_cosine",
+    "query": "How is cosine similarity defined?",
+    "language": "en",
+    "expected_doc": "micro1_junior_machine_learning_engineer_complete_qa.pdf",
+    "expected_page": 12,
+    "expected_keywords": ["dot", "norm", "angle"],
+    "answerable": true
+  },
+  {
+    "id": "q8_hi_en_crosslingual",
+    "query": "NumPy mein view aur copy ke beech kya difference hai?",
+    "language": "hi-en (code-mixed)",
+    "expected_doc": "micro1_junior_machine_learning_engineer_complete_qa.pdf",
+    "expected_page": 6,
+    "expected_keywords": ["view", "copy", "buffer"],
+    "answerable": true
+  },
+  {
+    "id": "q9_unanswerable_mars",
+    "query": "What is the capital city of Mars and its population?",
+    "language": "en",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q10_unanswerable_recipe",
+    "query": "What temperature should I bake a chocolate lava cake?",
+    "language": "en",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_keywords": [],
+    "answerable": false
+  }
+]
